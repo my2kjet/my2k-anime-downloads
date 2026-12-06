@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="MY2K ANIME roster and mods download portal.">
+  <title>MY2K ANIME | Download Center</title>
+  <style>
+    :root {
+      --bg: #080808; --panel: #121212; --panel2: #191919;
+      --red: #e32636; --red2: #a91020; --white: #f5f5f5;
+      --muted: #a5a5a5; --line: #2b2b2b; --green: #49c27b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--white);
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(227,38,54,.22), transparent 48%),
+        linear-gradient(180deg, #101010 0%, var(--bg) 60%);
+      font-family: Inter, Arial, Helvetica, sans-serif;
+    }
+    .wrap { width: min(920px, calc(100% - 32px)); margin: 0 auto; padding: 38px 0 50px; }
+    .topline { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:28px; }
+    .brand { font-weight:900; letter-spacing:2px; font-size:15px; }
+    .brand span { color:var(--red); }
+    .tag { color:#c9c9c9; font-size:10px; letter-spacing:2px; border:1px solid #393939; padding:8px 10px; border-radius:99px; }
+    .hero {
+      position:relative; overflow:hidden; border:1px solid #333; border-radius:22px;
+      padding: clamp(28px, 6vw, 58px); background:
+      linear-gradient(115deg, rgba(0,0,0,.96), rgba(20,20,20,.88)),
+      repeating-linear-gradient(135deg, #202020 0 2px, #101010 2px 8px);
+      box-shadow: 0 24px 70px rgba(0,0,0,.42);
+    }
+    .hero:after { content:"2K"; position:absolute; right:-12px; bottom:-70px; font-size:clamp(170px,32vw,310px); font-weight:1000; color:rgba(255,255,255,.035); line-height:1; pointer-events:none; }
+    .eyebrow { color:var(--red); font-weight:800; font-size:11px; letter-spacing:3px; }
+    h1 { position:relative; z-index:1; font-size:clamp(38px,8vw,72px); line-height:.95; margin:14px 0; letter-spacing:-3px; font-weight:1000; }
+    h1 span { color:var(--red); }
+    .intro { position:relative; z-index:1; color:#c5c5c5; max-width:570px; line-height:1.65; font-size:15px; margin:0; }
+    .release { display:inline-flex; gap:8px; align-items:center; margin-top:23px; color:#fff; background:#242424; border:1px solid #3a3a3a; border-radius:7px; padding:9px 12px; font-size:11px; font-weight:800; letter-spacing:1px; }
+    .dot { width:7px; height:7px; border-radius:50%; background:var(--red); box-shadow:0 0 12px var(--red); }
+    .section-title { margin:30px 0 14px; font-size:12px; letter-spacing:2px; color:#cfcfcf; font-weight:800; }
+    .steps { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .step { background:var(--panel); border:1px solid var(--line); border-radius:15px; padding:22px; min-width:0; }
+    .step-head { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+    .number { display:grid; place-items:center; width:34px; height:34px; flex:0 0 34px; border-radius:9px; background:rgba(227,38,54,.14); color:#ff5260; font-weight:900; }
+    h2 { font-size:17px; margin:0; }
+    .step p { color:var(--muted); font-size:13px; line-height:1.55; min-height:40px; margin:0 0 17px; }
+    .action {
+      display:flex; justify-content:center; align-items:center; gap:9px; width:100%;
+      text-decoration:none; border:0; border-radius:8px; padding:13px 14px;
+      background:#252525; color:#fff; font-size:13px; font-weight:800; cursor:pointer;
+      transition:transform .15s, background .15s;
+    }
+    .action:hover { transform:translateY(-1px); background:#333; }
+    .action.red { background:var(--red); }
+    .action.red:hover { background:#c91d2d; }
+    .action svg { width:17px; height:17px; fill:currentColor; }
+    .confirm { display:flex; align-items:flex-start; gap:10px; margin-top:16px; color:#d4d4d4; font-size:12px; line-height:1.5; cursor:pointer; }
+    .confirm input { accent-color:var(--red); width:17px; height:17px; margin:0; flex:0 0 17px; }
+    .download { margin-top:16px; padding:23px; border-radius:15px; background:linear-gradient(135deg,#171717,#101010); border:1px solid #343434; }
+    .download-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:9px; }
+    .download h2 { font-size:18px; }
+    .status { color:#aaa; font-size:10px; letter-spacing:1px; font-weight:800; }
+    .download p { color:var(--muted); font-size:13px; line-height:1.5; margin:7px 0 17px; }
+    .unlock { width:100%; min-height:48px; border:0; border-radius:9px; background:#373737; color:#888; font-size:14px; font-weight:900; letter-spacing:.5px; cursor:not-allowed; }
+    .unlock.ready { background:var(--red); color:#fff; cursor:pointer; }
+    .unlock.ready:hover { background:#c91d2d; }
+    .fineprint { color:#777; font-size:11px; line-height:1.6; margin:14px 2px 0; }
+    footer { text-align:center; margin-top:28px; color:#666; font-size:11px; letter-spacing:.5px; }
+    @media (max-width:650px) {
+      .wrap { padding-top:22px; }
+      .topline { margin-bottom:19px; }
+      .tag { font-size:9px; letter-spacing:1px; }
+      .steps { grid-template-columns:1fr; }
+      .step p { min-height:0; }
+      .hero { border-radius:16px; }
+      .download { padding:19px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topline">
+      <div class="brand">MY2K <span>ANIME</span></div>
+      <div class="tag">ROSTER • MODS • COMMUNITY</div>
+    </div>
+
+    <section class="hero">
+      <div class="eyebrow">OFFICIAL COMMUNITY DOWNLOAD PORTAL</div>
+      <h1>UNLOCK YOUR<br><span>2K EXPERIENCE.</span></h1>
+      <p class="intro">Thanks for supporting MY2K ANIME. Complete the two community-support steps below, then unlock the free package download.</p>
+      <div class="release"><i class="dot"></i> MY2K ANIME PACKAGE · FREE RELEASE</div>
+    </section>
+
+    <div class="section-title">COMPLETE BOTH STEPS TO CONTINUE</div>
+    <section class="steps">
+      <article class="step">
+        <div class="step-head">
+          <div class="number">01</div>
+          <h2>Subscribe on YouTube</h2>
+        </div>
+        <p>Subscribe to the MY2K ANIME channel to support future roster releases, updates, and tutorials.</p>
+        <a class="action red" href="https://www.youtube.com/channel/UCHceH2tgA5BlpqvWc2pd7uA?sub_confirmation=1" target="_blank" rel="noopener noreferrer" aria-label="Subscribe to MY2K ANIME on YouTube">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          SUBSCRIBE ON YOUTUBE
+        </a>
+        <label class="confirm"><input id="youtubeCheck" type="checkbox"> <span>I subscribed to the MY2K ANIME YouTube channel.</span></label>
+      </article>
+
+      <article class="step">
+        <div class="step-head">
+          <div class="number">02</div>
+          <h2>React on Facebook</h2>
+        </div>
+        <p>Visit the release post and leave a reaction to show your support for the project.</p>
+        <a class="action" href="https://www.facebook.com/share/v/1Dg5Dwdm6J/" target="_blank" rel="noopener noreferrer" aria-label="Open MY2K ANIME Facebook release post">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.03 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.27h3.32l-.53 3.49h-2.79V24C19.61 23.1 24 18.1 24 12.07Z"/></svg>
+          OPEN FACEBOOK POST
+        </a>
+        <label class="confirm"><input id="facebookCheck" type="checkbox"> <span>I reacted to the MY2K ANIME Facebook post.</span></label>
+      </article>
+    </section>
+
+    <section class="download">
+      <div class="download-top">
+        <h2>YOUR DOWNLOAD</h2>
+        <span class="status" id="status">2 STEPS REQUIRED</span>
+      </div>
+      <p id="downloadMessage">Confirm both steps above to reveal the MediaFire package link.</p>
+      <button class="unlock" id="unlockButton" type="button" disabled>COMPLETE BOTH STEPS TO UNLOCK</button>
+      <div class="fineprint">Please support the project by completing both steps. The checkboxes work on an honor system and do not verify subscriptions or Facebook reactions with the platforms.</div>
+    </section>
+
+    <footer>© MY2K ANIME · MADE FOR THE 2K COMMUNITY</footer>
+  </main>
+
+  <script>
+    const youtubeCheck = document.getElementById('youtubeCheck');
+    const facebookCheck = document.getElementById('facebookCheck');
+    const unlockButton = document.getElementById('unlockButton');
+    const status = document.getElementById('status');
+    const downloadMessage = document.getElementById('downloadMessage');
+    const mediafireUrl = 'https://www.mediafire.com/folder/6m6kdzdy12kcx/MY2KANIME+PACKAGE';
+
+    function updateGate() {
+      const complete = youtubeCheck.checked && facebookCheck.checked;
+      unlockButton.disabled = !complete;
+      unlockButton.classList.toggle('ready', complete);
+      status.textContent = complete ? 'READY TO DOWNLOAD' : `${Number(!youtubeCheck.checked) + Number(!facebookCheck.checked)} STEP(S) LEFT`;
+      downloadMessage.textContent = complete
+        ? 'Thank you for supporting MY2K ANIME. Your package is ready.'
+        : 'Confirm both steps above to reveal the MediaFire package link.';
+      unlockButton.textContent = complete ? 'UNLOCK MEDIAFIRE DOWNLOAD' : 'COMPLETE BOTH STEPS TO UNLOCK';
+    }
+
+    youtubeCheck.addEventListener('change', updateGate);
+    facebookCheck.addEventListener('change', updateGate);
+    unlockButton.addEventListener('click', () => {
+      if (youtubeCheck.checked && facebookCheck.checked) {
+        window.open(mediafireUrl, '_blank', 'noopener,noreferrer');
+      }
+    });
+    updateGate();
+  </script>
+</body>
+</html>
